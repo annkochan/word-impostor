@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD IMPOSTOR — The Lying Letter</title>
+<meta name="description" content="A tiny detective word game. One letter in every case is lying. Spot it, then spell the word.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="desk">
+  <main class="sheet" id="sheet">
+
+    <!-- ======================= START ======================= -->
+    <section id="screen-start" class="screen">
+      <p class="file-line"><span>CASE FILE № 001</span><span>WORD DIVISION</span><span>CONFIDENTIAL</span></p>
+      <div class="logo">
+        <p class="logo-over">W&thinsp;O&thinsp;R&thinsp;D</p>
+        <h1 class="title">IMP<span class="imp-letter" title="One letter is not like the others">O</span>STOR</h1>
+        <div class="logo-rule" aria-hidden="true"></div>
+        <p class="subtitle">— the case of the lying letter —</p>
+      </div>
+
+      <div class="example" aria-label="Example puzzle">
+        <div class="tiles tiles-demo" aria-hidden="true">
+          <span class="tile" style="--rot:-3deg">B</span>
+          <span class="tile" style="--rot:2deg">R</span>
+          <span class="tile" style="--rot:-1deg">E</span>
+          <span class="tile" style="--rot:3deg">A</span>
+          <span class="tile" style="--rot:-2deg">D</span>
+          <span class="tile tile-liar" style="--rot:4deg">X<span class="stamp stamp-mini">LIAR</span></span>
+        </div>
+        <p class="example-note">Clue: <em>“You spread butter on a slice of it.”</em><br>
+        The <strong>X</strong> is lying. Remove it → <strong>BREAD</strong>.</p>
+      </div>
+
+      <ol class="howto">
+        <li>Read the clue.</li>
+        <li>Tap the <strong>one lying letter</strong>.</li>
+        <li>Spell the word with the rest.</li>
+      </ol>
+      <p class="meta-line">10 cases · 3 strikes and a case goes cold · no timer</p>
+      <button id="btn-start" class="btn btn-primary" type="button">Open the case files</button>
+    </section>
+
+    <!-- ======================= GAME ======================= -->
+    <section id="screen-game" class="screen" hidden>
+      <div class="hud">
+        <span class="hud-item">CASE <strong id="hud-case">1 / 10</strong></span>
+        <span class="hud-item">SCORE <strong id="hud-score">0</strong></span>
+        <span class="hud-item">STREAK <strong id="hud-streak">0</strong></span>
+        <span class="hud-item hud-strikes" title="Mistakes in this case">STRIKES <span id="hud-strikes" class="strikes"><i></i><i></i><i></i></span></span>
+      </div>
+
+      <div class="clue-card">
+        <p class="clue-label">WITNESS STATEMENT</p>
+        <p class="clue-text" id="clue-text">…</p>
+      </div>
+
+      <p class="phase-line" id="phase-line">Step 1 — Tap the lying letter.</p>
+      <div class="tiles" id="tiles" role="group" aria-label="Letter tiles"></div>
+
+      <div class="answer-zone" id="answer-zone" hidden>
+        <p class="answer-label">YOUR VERDICT</p>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="btn-hint" class="btn btn-ghost" type="button">Hint (−30)</button>
+        <button id="btn-clear" class="btn btn-ghost" type="button" hidden>Clear</button>
+        <button id="btn-submit" class="btn btn-primary" type="button" hidden>Submit word</button>
+        <button id="btn-next" class="btn btn-primary" type="button" hidden>Next case →</button>
+      </div>
+      <p class="hint-line" id="hint-line" hidden></p>
+    </section>
+
+    <!-- ======================= END ======================= -->
+    <section id="screen-end" class="screen" hidden>
+      <p class="file-line"><span>FINAL REPORT</span><span>WORD DIVISION</span></p>
+      <div class="grade-wrap">
+        <div class="stamp stamp-grade" id="grade-stamp">CASE CLOSED</div>
+      </div>
+      <h2 class="end-title" id="end-title">Chief Inspector</h2>
+      <p class="end-score">Final score <strong id="end-score">0</strong> · Solved <strong id="end-solved">0 / 10</strong></p>
+      <div class="review" id="review"></div>
+      <button id="btn-again" class="btn btn-primary" type="button">Play again</button>
+    </section>
+
+  </main>
+  <p class="colophon">WORD IMPOSTOR · a tiny word game · works fully offline</p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
